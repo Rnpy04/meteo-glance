@@ -103,7 +103,7 @@ h1 { margin-bottom: 8px; font-size: clamp(2rem, 5vw, 3.3rem); line-height: 1.15;
 .current-heading, .current-main { display: flex; align-items: center; justify-content: space-between; gap: 18px; }
 .current-heading h2 { margin-bottom: 0; font-size: clamp(1.5rem, 4vw, 2.1rem); }
 .location-country { margin-bottom: 2px; color: #31536e; }
-.unit-toggle { width: 50px; min-height: 42px; }
+.unit-toggle { min-width: 118px; min-height: 42px; padding: 0 12px; white-space: nowrap; }
 .current-main { justify-content: flex-start; margin: 28px 0; }
 .weather-icon { font-size: clamp(4rem, 9vw, 6rem); line-height: 1; }
 .current-temperature { margin-bottom: 2px; font-size: clamp(3.1rem, 10vw, 5.3rem); font-weight: 700; line-height: 1; }
@@ -121,7 +121,7 @@ h1 { margin-bottom: 8px; font-size: clamp(2rem, 5vw, 3.3rem); line-height: 1.15;
 .forecast-card { min-width: 0; border: 1px solid var(--line); border-radius: 15px; padding: 14px 9px; background: var(--surface); text-align: center; }
 .forecast-day { margin-bottom: 8px; font-weight: 700; }
 .forecast-icon { display: block; margin: 4px 0 10px; font-size: 2rem; }
-.temperatures { margin: 0 0 7px; font-size: 0.91rem; }
+.temperatures { display: grid; gap: 3px; margin: 0 0 7px; font-size: 0.91rem; }
 .temperature-high { color: #bd471c; font-weight: 700; }
 .temperature-low { color: #2671af; }
 .precipitation { margin: 0; color: var(--muted); font-size: 0.8rem; }

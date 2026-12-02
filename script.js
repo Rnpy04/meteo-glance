@@ -186,7 +186,7 @@ function renderWeather(place, data, source, savedAt) {
   document.querySelector("#humidity").textContent = `${formatNumber(current.relative_humidity_2m)}٪`;
   document.querySelector("#wind-speed").textContent = `${formatNumber(current.wind_speed_10m, 1)} کیلومتر بر ساعت`;
   currentCard.classList.toggle("is-night", Number(current.is_day) === 0);
-  unitToggle.textContent = temperatureUnit === "celsius" ? "°F" : "°C";
+  unitToggle.textContent = temperatureUnit === "celsius" ? "تغییر به °F" : "تغییر به °C";
   unitToggle.setAttribute("aria-label", temperatureUnit === "celsius" ? "نمایش دما بر حسب فارنهایت" : "نمایش دما بر حسب سلسیوس");
 
   forecastList.replaceChildren();
@@ -198,7 +198,7 @@ function renderWeather(place, data, source, savedAt) {
     card.innerHTML = `
       <p class="forecast-day">${weekday}</p>
       <span class="forecast-icon" aria-label="${weather.label}" role="img">${weather.icon}</span>
-      <p class="temperatures"><span class="temperature-high">${formatTemperature(daily.temperature_2m_max?.[index])}</span> / <span class="temperature-low">${formatTemperature(daily.temperature_2m_min?.[index])}</span></p>
+      <p class="temperatures"><span class="temperature-high">بیشینه: ${formatTemperature(daily.temperature_2m_max?.[index])}</span><span class="temperature-low">کمینه: ${formatTemperature(daily.temperature_2m_min?.[index])}</span></p>
       <p class="precipitation">بارش: ${formatNumber(daily.precipitation_probability_max?.[index] ?? 0)}٪</p>`;
     forecastList.append(card);
   });
