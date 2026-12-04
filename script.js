@@ -47,6 +47,18 @@ function formatNumber(value, maximumFractionDigits = 0) {
   return new Intl.NumberFormat("fa-IR", { maximumFractionDigits }).format(value);
 }
 
+// Convert Open-Meteo feature codes into short Persian labels that clarify similar search results.
+function placeType(featureCode) {
+  const labels = {
+    PPLC: "پایتخت کشور",
+    PPLA: "مرکز استان",
+    PPL: "شهر یا آبادی",
+    PPLX: "بخش یا محله",
+    PPLL: "مکان مسکونی",
+  };
+  return labels[featureCode] || "مکان ثبت‌شده";
+}
+
 // Display a Celsius value in the selected unit without making another request.
 function formatTemperature(celsius) {
   const value = temperatureUnit === "fahrenheit" ? (celsius * 9) / 5 + 32 : celsius;
@@ -137,11 +149,14 @@ function renderSearchResults(places) {
     const button = document.createElement("button");
     const title = document.createElement("strong");
     const details = document.createElement("small");
+    const meta = document.createElement("small");
     button.type = "button";
     button.className = "place-option";
     title.textContent = place.name;
     details.textContent = [place.admin1, place.country].filter(Boolean).join("، ") || "مکان ثبت‌شده";
-    button.append(title, details);
+    meta.className = "place-meta";
+    meta.textContent = `${placeType(place.feature_code)} · مختصات: ${formatNumber(place.latitude, 4)}، ${formatNumber(place.longitude, 4)}`;
+    button.append(title, details, meta);
     button.addEventListener("click", () => loadWeather(place));
     resultsElement.append(button);
   });

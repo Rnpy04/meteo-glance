@@ -81,6 +81,7 @@ h1 { margin-bottom: 8px; font-size: clamp(2rem, 5vw, 3.3rem); line-height: 1.15;
 .place-option { padding: 13px 16px; }
 .place-option:hover, .recent-city:hover { border-color: var(--accent); }
 .place-option small { display: block; margin-top: 3px; color: var(--muted); }
+.place-option .place-meta { margin-top: 7px; color: var(--accent-dark); font-size: 0.8rem; }
 
 /* Recent-city buttons wrap naturally instead of overflowing narrow screens. */
 .recent-section { margin-top: 18px; }
